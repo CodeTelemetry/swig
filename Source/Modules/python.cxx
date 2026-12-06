@@ -6297,7 +6297,9 @@ public:
     if (builtin && in_class) {
       Swig_restore(n);
     } else if (shadow) {
-      Printv(shadow_code, tab4, symname, " = ", module, ".", Swig_name_member(NSPACE_TODO, class_name, symname), "\n", NIL);
+      String *annotation = variableAnnotation(n);
+      Printv(shadow_code, tab4, symname, annotation, " = ", module, ".", Swig_name_member(NSPACE_TODO, class_name, symname), "\n", NIL);
+      Delete(annotation);
       if (have_docstring(n))
         Printv(shadow_code, tab4, docstring(n, AUTODOC_CONST, tab4), "\n", NIL);
     }

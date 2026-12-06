@@ -1,5 +1,7 @@
 import ast
 
+from swig_test_utils import swig_assert, swig_check
+
 import python_pyi
 
 w = python_pyi.Widget(42)
@@ -37,6 +39,25 @@ for node in ast.walk(tree):
         for method in node.body:
             if isinstance(method, ast.FunctionDef) and method.name == "create" and method.args.kwarg is None:
                 raise RuntimeError("python_pyi.pyi should declare OverloadedWidget.create with **kwargs")
+
+# Class constants and enum values are declared in the body of their class, global ones at module level.
+def stub_variables(body):
+    return {node.target.id: node.annotation.value for node in body if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)}
+
+config_nodes = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "Config"]
+swig_check(len(config_nodes), 1)
+config_variables = stub_variables(config_nodes[0].body)
+for name in ("MAX_ROWS", "MIN_STEP", "ANONYMOUS", "LIMIT"):
+    swig_check(config_variables.get(name), "int")
+module_variables = stub_variables(tree.body)
+for name in ("GLOBAL_A", "GLOBAL_B"):
+    swig_check(module_variables.get(name), "int")
+for name in ("MAX_ROWS", "MIN_STEP", "ANONYMOUS", "LIMIT"):
+    swig_assert(name not in module_variables, "python_pyi.pyi should not declare %s at module level" % name)
+
+# The constants keep their values
+swig_check((python_pyi.Config.MAX_ROWS, python_pyi.Config.MIN_STEP, python_pyi.Config.ANONYMOUS, python_pyi.Config.LIMIT), (0, 1, 7, 5))
+swig_check((python_pyi.GLOBAL_A, python_pyi.GLOBAL_B), (0, 1))
 
 # The opaque type wrapper class is only ever generated into the .pyi file.
 classes = {node.name for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}

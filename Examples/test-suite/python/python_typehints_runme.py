@@ -62,6 +62,20 @@ if annotations_supported:
         "A_CONSTANT": "int",
     })
 
+    # Class level constants and enum values are annotated in the class, named and anonymous enums alike
+    check(get_annotations(Config), {
+        "MAX_ROWS": "int",
+        "MIN_STEP": "int",
+        "ANONYMOUS": "int",
+        "LIMIT": "int",
+    })
+
+# The constants keep their values
+if (Config.MAX_ROWS, Config.MIN_STEP, Config.ANONYMOUS, Config.LIMIT) != (0, 1, 7, 5):
+    raise RuntimeError("Config constants have the wrong values")
+if (RED, GREEN, BLUE, A_CONSTANT) != (0, 1, 2, 10):
+    raise RuntimeError("module constants have the wrong values")
+
 # Check the annotated types match what is actually returned at runtime
 if scale(2.0, 3) != 6.0:
     raise RuntimeError("scale is not a float")

@@ -54,4 +54,11 @@ public:
 };
 
 Unwrapped *make_unwrapped() { return 0; }
+
+struct Config {
+  enum Keys { MAX_ROWS, MIN_STEP };
+  enum { ANONYMOUS = 7 };
+  static const int LIMIT = 5;
+};
+enum Global { GLOBAL_A, GLOBAL_B };
 %}

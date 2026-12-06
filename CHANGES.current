@@ -7,6 +7,11 @@ the issue number to the end of the URL: https://github.com/swig/swig/issues/
 Version 4.6.0 (in progress)
 ===========================
 
+2026-12-06: ElliotGardiner
+            [Python] #3623 Constants and enum values declared in a class are now annotated in the
+            proxy class when using -typehints or %feature("python:annotations"), as those at module
+            level already were, for example 'MAX_ROWS: "int" = _example.Config_MAX_ROWS'.
+
 2026-11-26: wsfulton
             [Python] Fix further reference counting errors in the SWIG runtime code, mostly in the
             handling of failures such as running out of memory. Some of these failures raised a

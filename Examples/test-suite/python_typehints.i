@@ -58,6 +58,13 @@ bool divide_checked(int numerator, int denominator, int *quotient, int *remainde
 
 enum Colour { RED, GREEN, BLUE };
 Colour next_colour(Colour c) { return c; }
+
+// Constants and enum values in a class are annotated like those at module level
+struct Config {
+  enum Keys { MAX_ROWS, MIN_STEP };
+  enum { ANONYMOUS = 7 };
+  static const int LIMIT = 5;
+};
 %}
 
 %constant int A_CONSTANT = 10;

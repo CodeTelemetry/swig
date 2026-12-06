@@ -1,0 +1,10 @@
+Test-only overlay for verifying swig/swig PR #3618 (candidate 5d94a52e5484902969dcb6a43170cc6d5988a144).
+
+This branch is the baseline 2059ebfdd0b07731c30b5527036351950f5d8d42 (the PR's parent) plus:
+- Examples/test-suite/cpp17_enable_if_t.i copied unchanged from the candidate, so the
+  focused test case asserts the same thing on baseline and candidate.
+- grader-pilot-3618/p*.i: parser probes (valid && template arguments, missing '>',
+  malformed tokens inside '<...>'), run with probe.sh from the checkout root.
+  probe.sh was run from a session scratchpad copy; the P variable names that location.
+
+No Source/ or Lib/ change. Not for upstream submission.

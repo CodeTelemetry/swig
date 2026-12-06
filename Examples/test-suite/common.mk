@@ -424,6 +424,7 @@ CPP_TEST_CASES += \
 	rname \
 	samename \
 	self_return \
+	self_return_identity \
 	sizet \
 	smart_pointer_const \
 	smart_pointer_const2 \
